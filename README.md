@@ -14,9 +14,12 @@ Website/
 │   └── index.html        Freischaltseite My Memories (3,49 €) – unveränderte Kopie der bisherigen Seite
 ├── worldchrono/
 │   └── index.html        Freischaltseite World Chrono (1,99 €)
+├── perpetualmoon/
+│   └── index.html        Freischaltseite Perpetual Moon (1,99 €) – Status „In Arbeit“ (Beta)
 └── assets/
     ├── mymemories/       hero_de.jpg, hero_en.jpg
-    └── worldchrono/      hero.jpg, icon.png
+    ├── worldchrono/      hero.jpg, icon.png
+    └── perpetualmoon/    hero.jpg, hero_de.jpg, icon.png
 ```
 
 Adressen nach dem Hochladen:
@@ -46,6 +49,12 @@ Adressen nach dem Hochladen:
 3. Bilder nach `assets/<appname>/`.
 4. In `index.html` im Skript einen Eintrag in `APPS` ergänzen (Name, Preis, Texte, Bild, Store-Link).
 5. In der App: `UNLOCK_URL = "https://heatsszeen.github.io/WatchFace/<appname>/"`.
+
+## Status „In Arbeit“
+
+Eintrag in `APPS` mit `status: "wip"`: Die Karte zeigt „In Arbeit“ statt des Store-Buttons. Auf der Freischaltseite
+stehen Hinweis und Kennzeichnung im Kopf (`wipTag`, `wip` in den Sprachtexten, Elemente `.wip` / `.wipnote`).
+Sobald die App im Store ist: `status` entfernen, `store` eintragen und auf der Freischaltseite die beiden Elemente löschen.
 
 ## Store-Links eintragen
 

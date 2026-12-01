@@ -151,7 +151,22 @@
   // ---- Apps: neue App = neuer Eintrag hier + eigener Ordner (siehe README.md) ----
   // store: Link zum Connect IQ Store ("" = noch nicht veröffentlicht -> Button wird ausgeblendet)
   // hero:  Bild je Sprache (fehlt die Sprache, wird "en" genommen)
+  // status: "wip" = in Arbeit (Beta, noch nicht im Store) -> Hinweis statt Store-Button
   const APPS = [
+    {
+      id: "perpetualmoon", type: "watchface", status: "wip", price: { de: "1,99 €", en: "€1.99", nl: "€ 1,99", _: "1,99 €" },
+      name: { _: "Perpetual Moon" },
+      hero: { de: "assets/perpetualmoon/hero_de.jpg", _: "assets/perpetualmoon/hero.jpg" },
+      store: "",
+      text: {
+        de: "Klassisches Zifferblatt mit ewigem Kalender: Wochentag, Monat, Schaltjahr, Datum und Mondphase, drei frei belegbare Hilfszifferblätter, viele Farben.",
+        en: "Classic dial with perpetual calendar: weekday, month, leap year, date and moon phase, three configurable subdials, many colours.",
+        fr: "Cadran classique à quantième perpétuel : jour, mois, année bissextile, date et phase de lune, trois sous-cadrans configurables, nombreuses couleurs.",
+        es: "Esfera clásica con calendario perpetuo: día, mes, año bisiesto, fecha y fase lunar, tres subesferas configurables, muchos colores.",
+        it: "Quadrante classico con calendario perpetuo: giorno, mese, anno bisestile, data e fase lunare, tre quadranti ausiliari configurabili, tanti colori.",
+        nl: "Klassieke wijzerplaat met eeuwigdurende kalender: weekdag, maand, schrikkeljaar, datum en maanfase, drie instelbare subwijzerplaten, veel kleuren."
+      }
+    },
     {
       id: "worldchrono", type: "watchface", price: { de: "1,99 €", en: "€1.99", nl: "€ 1,99", _: "1,99 €" },
       name: { _: "World Chrono" },
@@ -186,26 +201,26 @@
 
   const I18N = {
     en: { title: "Watch faces &amp; apps for Garmin", subtitle: "Own designs for Garmin watches – try 7 days for free, then unlock once, no subscription.",
-          watchface: "Watch face", app: "App", unlock: "Unlock", store: "Connect IQ Store", soon: "Coming soon to the Connect IQ Store",
+          watchface: "Watch face", app: "App", unlock: "Unlock", store: "Connect IQ Store", soon: "Coming soon to the Connect IQ Store", wip: "In progress",
           impressum: "Legal notice", datenschutz: "Privacy policy",
           legalNote: "The legal texts are shown in English for your convenience. Only the German version is legally binding." },
     de: { title: "Watchfaces &amp; Apps für Garmin", subtitle: "Eigene Designs für Garmin-Uhren – 7 Tage kostenlos testen, danach einmalig freischalten, ohne Abo.",
-          watchface: "Watch Face", app: "App", unlock: "Freischalten", store: "Connect IQ Store", soon: "Bald im Connect IQ Store",
+          watchface: "Watch Face", app: "App", unlock: "Freischalten", store: "Connect IQ Store", soon: "Bald im Connect IQ Store", wip: "In Arbeit",
           impressum: "Impressum", datenschutz: "Datenschutzerklärung", legalNote: "" },
     fr: { title: "Cadrans &amp; apps pour Garmin", subtitle: "Designs originaux pour montres Garmin – 7 jours d'essai gratuit, puis déverrouillage unique, sans abonnement.",
-          watchface: "Cadran", app: "App", unlock: "Débloquer", store: "Connect IQ Store", soon: "Bientôt dans le Connect IQ Store",
+          watchface: "Cadran", app: "App", unlock: "Débloquer", store: "Connect IQ Store", soon: "Bientôt dans le Connect IQ Store", wip: "En cours",
           impressum: "Mentions légales", datenschutz: "Confidentialité",
           legalNote: "Les textes juridiques sont disponibles en allemand (version faisant foi) et en anglais." },
     es: { title: "Esferas y apps para Garmin", subtitle: "Diseños propios para relojes Garmin – 7 días de prueba gratis, después desbloqueo único, sin suscripción.",
-          watchface: "Esfera", app: "App", unlock: "Desbloquear", store: "Connect IQ Store", soon: "Próximamente en Connect IQ Store",
+          watchface: "Esfera", app: "App", unlock: "Desbloquear", store: "Connect IQ Store", soon: "Próximamente en Connect IQ Store", wip: "En desarrollo",
           impressum: "Aviso legal", datenschutz: "Privacidad",
           legalNote: "Los textos legales están disponibles en alemán (versión vinculante) y en inglés." },
     it: { title: "Quadranti e app per Garmin", subtitle: "Design originali per orologi Garmin – 7 giorni di prova gratuita, poi sblocco unico, senza abbonamento.",
-          watchface: "Quadrante", app: "App", unlock: "Sblocca", store: "Connect IQ Store", soon: "Presto nel Connect IQ Store",
+          watchface: "Quadrante", app: "App", unlock: "Sblocca", store: "Connect IQ Store", soon: "Presto nel Connect IQ Store", wip: "In lavorazione",
           impressum: "Note legali", datenschutz: "Privacy",
           legalNote: "I testi legali sono disponibili in tedesco (versione vincolante) e in inglese." },
     nl: { title: "Wijzerplaten &amp; apps voor Garmin", subtitle: "Eigen ontwerpen voor Garmin-horloges – 7 dagen gratis proberen, daarna eenmalig ontgrendelen, geen abonnement.",
-          watchface: "Wijzerplaat", app: "App", unlock: "Ontgrendelen", store: "Connect IQ Store", soon: "Binnenkort in de Connect IQ Store",
+          watchface: "Wijzerplaat", app: "App", unlock: "Ontgrendelen", store: "Connect IQ Store", soon: "Binnenkort in de Connect IQ Store", wip: "In ontwikkeling",
           impressum: "Colofon", datenschutz: "Privacy",
           legalNote: "De juridische teksten zijn beschikbaar in het Duits (bindende versie) en in het Engels." }
   };
@@ -227,13 +242,15 @@
 
   function renderApps() {
     document.getElementById("apps").innerHTML = APPS.map(a => {
-      const store = a.store
+      const store = a.status === "wip"
+        ? `<span class="btn ghost soon">${T("wip")}</span>`
+        : a.store
         ? `<a class="btn ghost" href="${esc(a.store)}" target="_blank" rel="noopener">${T("store")}</a>`
         : `<span class="btn ghost soon">${T("soon")}</span>`;
       return `<article class="app">
         <img class="hero" src="${esc(L(a.hero))}" alt="${esc(L(a.name))}" loading="lazy">
         <div class="body">
-          <h2>${esc(L(a.name))} <span class="tag">${T(a.type)}</span></h2>
+          <h2>${esc(L(a.name))} <span class="tag">${T(a.type)}</span>${a.status === "wip" ? ` <span class="tag">${T("wip")}</span>` : ""}</h2>
           <span class="price">${esc(L(a.price))}</span>
           <p>${esc(L(a.text))}</p>
           <div class="btns">
