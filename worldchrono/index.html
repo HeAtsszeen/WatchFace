@@ -196,10 +196,16 @@
         unter dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen:
         <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
 
-      <h3>3. Keine Cookies, kein Tracking</h3>
-      <p>Diese Seite setzt keine Cookies, verwendet keine Analyse- oder Werbedienste und lädt keine Schriften oder Skripte von Drittanbietern. Nur deine Sprachwahl wird in deinem Browser gespeichert.
-        Deine Geräte-ID und deine Eingaben werden ausschließlich in deinem Browser verarbeitet und nicht an mich oder Dritte gesendet,
-        bis du selbst die E-Mail abschickst.</p>
+      <h3>3. Keine Cookies, anonyme Besucherstatistik</h3>
+      <p>Diese Seite setzt keine Cookies und verwendet keine Werbedienste. Für eine anonyme Besucherstatistik nutze ich
+        <strong>Cloudflare Web Analytics</strong> (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). Beim Aufruf wird dazu ein Skript
+        von Cloudflare geladen, das ohne Cookies und ohne Wiedererkennung übermittelt: aufgerufene Seite, verweisende Seite, Browser, Betriebssystem,
+        Gerätetyp und Land. Deine IP-Adresse wird dabei von Cloudflare verarbeitet, aber nicht für die Statistik gespeichert. Rechtsgrundlage ist mein
+        berechtigtes Interesse an einer Reichweitenmessung (Art. 6 Abs. 1 lit. f DSGVO); Cloudflare ist unter dem EU-US Data Privacy Framework zertifiziert. Mehr dazu in der
+        <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener">Datenschutzerklärung von Cloudflare</a>.
+        Sonst lädt diese Seite keine Schriften oder Skripte von Drittanbietern. Nur deine Sprachwahl wird in deinem Browser gespeichert.
+        Deine Geräte-ID wird vor der Statistik aus der Adresse entfernt und, wie deine Eingaben, ausschließlich in deinem Browser verarbeitet –
+        sie wird nicht an mich oder Dritte gesendet, bis du selbst die E-Mail abschickst.</p>
 
       <h3>4. Bezahlung über PayPal</h3>
       <p>Wenn du bezahlst, wirst du zu PayPal weitergeleitet (PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxemburg).
@@ -245,10 +251,16 @@
         EU-US Data Privacy Framework. More information:
         <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub privacy statement</a>.</p>
 
-      <h3>3. No cookies, no tracking</h3>
-      <p>This page sets no cookies, uses no analytics or advertising services and loads no fonts or scripts from third parties.
-        Only your language choice is remembered in your browser. Your device ID and your entries are processed exclusively in your browser
-        and are not sent to me or third parties until you send the email yourself.</p>
+      <h3>3. No cookies, anonymous visitor statistics</h3>
+      <p>This page sets no cookies and uses no advertising services. For anonymous visitor statistics I use
+        <strong>Cloudflare Web Analytics</strong> (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). For this a script from Cloudflare is loaded
+        that transmits, without cookies and without recognising you: the page visited, the referring page, browser, operating system, device type and country.
+        Your IP address is processed by Cloudflare but not stored for the statistics. The legal basis is my legitimate interest in measuring reach
+        (Art. 6(1)(f) GDPR); Cloudflare is certified under the EU-US Data Privacy Framework. More in the
+        <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare privacy policy</a>.
+        Apart from that, this page loads no fonts or scripts from third parties. Only your language choice is remembered in your browser.
+        Your device ID is removed from the address before the statistics are recorded and, like your entries, is processed exclusively in your browser –
+        it is not sent to me or third parties until you send the email yourself.</p>
 
       <h3>4. Payment via PayPal</h3>
       <p>When you pay, you are redirected to PayPal (PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxembourg).
@@ -650,7 +662,8 @@ Thank you!`;
   });
 
   // Geräte-ID aus dem Link (?id=A3F9-12C7) übernehmen, sonst eingeben lassen
-  const fromUrl = normalize(new URLSearchParams(location.search).get("id"));
+  let idSession = null; try { idSession = sessionStorage.getItem("unlockId"); } catch (e) {}
+  const fromUrl = normalize(new URLSearchParams(location.search).get("id") || idSession);
   if (fromUrl.length === 8) {
     $("idShow").hidden = false;
     $("idText").textContent = apply(fromUrl);
@@ -667,6 +680,28 @@ Thank you!`;
   $("copyId").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText($("idText").textContent); $("copyId").textContent = T("copied"); } catch (e) {}
   });
+  // Geräte-ID aus der Adresse entfernen (nur für diese Sitzung merken), damit sie nicht in der Besucherstatistik landet
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.has("id")) {
+      try { sessionStorage.setItem("unlockId", q.get("id")); } catch (e) {}
+      q.delete("id");
+      var qs = q.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+    }
+  })();
+</script>
+<script>
+  // Besucherstatistik: Cloudflare Web Analytics (ohne Cookies). Wird erst hier geladen, damit die Geräte-ID
+  // vorher aus der Adresse entfernt ist und nicht in der Statistik landet. Token ist öffentlich.
+  (function () {
+    if (new URLSearchParams(location.search).has("id")) return;   // Seite mit ID in der Adresse: keine Zählung
+    var s = document.createElement("script");
+    s.defer = true;
+    s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    s.setAttribute("data-cf-beacon", '{"token": "5a129419e6694c578e16f9cf5e76b858"}');
+    document.body.appendChild(s);
+  })();
 </script>
 </body>
 </html>
