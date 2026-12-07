@@ -151,13 +151,13 @@
   // ---- Apps: neue App = neuer Eintrag hier + eigener Ordner (siehe README.md) ----
   // store: Link zum Connect IQ Store ("" = noch nicht veröffentlicht -> Button wird ausgeblendet)
   // hero:  Bild je Sprache (fehlt die Sprache, wird "en" genommen)
-  // status: "wip" = in Arbeit (Beta, noch nicht im Store) -> Hinweis statt Store-Button
+  // status: "wip" = in Arbeit (Beta, noch nicht im Store) -> Hinweis statt Store-Button (aktuell keine App)
   const APPS = [
     {
-      id: "perpetualmoon", type: "watchface", status: "wip", price: { de: "1,99 €", en: "€1.99", nl: "€ 1,99", _: "1,99 €" },
+      id: "perpetualmoon", type: "watchface", price: { de: "1,99 €", en: "€1.99", nl: "€ 1,99", _: "1,99 €" },
       name: { _: "Perpetual Moon" },
       hero: { de: "assets/perpetualmoon/hero_de.jpg", _: "assets/perpetualmoon/hero.jpg" },
-      store: "",
+      store: "https://apps.garmin.com/apps/57bde936-2e5a-4e37-90e9-cf2664823650",
       text: {
         de: "Klassisches Zifferblatt mit ewigem Kalender: Wochentag, Monat, Schaltjahr, Datum und Mondphase, drei frei belegbare Hilfszifferblätter, viele Farben.",
         en: "Classic dial with perpetual calendar: weekday, month, leap year, date and moon phase, three configurable subdials, many colours.",

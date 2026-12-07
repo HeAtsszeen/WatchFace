@@ -26,8 +26,6 @@
           border:4px solid #2b2b30; }
   h1 { font-size:24px; margin:0 0 4px; }
   header p { margin:0; color:var(--muted); }
-  .wip { display:inline-block; margin-top:10px; margin-left:6px; padding:4px 12px; border-radius:999px; background:#7a5a12; color:#ffe7a8; font-weight:600; font-size:.9em; }
-  .wipnote { margin-top:8px; color:#7a5a12; font-weight:600; }
   .price { display:inline-block; margin-top:10px; padding:4px 12px; border-radius:999px;
            background:color-mix(in srgb, var(--accent) 15%, transparent); color:var(--accent); font-weight:700; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-top:14px; }
@@ -85,8 +83,6 @@
     <h1 data-i18n="title">„Perpetual Moon“ freischalten</h1>
     <p data-i18n="subtitle">Vollversion für deine Garmin-Uhr – einmalig, ohne Abo</p>
     <span class="price" data-i18n="price">1,99 €</span>
-    <span class="wip" data-i18n="wipTag">In Arbeit</span>
-    <p class="hint wipnote" data-i18n="wip">Dieses Watch Face ist derzeit in der Beta-Phase und noch nicht im Connect IQ Store.</p>
     <p class="hint" style="margin-top:6px" data-i18n="vatNote">Endpreis. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
   </header>
 
@@ -400,7 +396,6 @@
   const W = '<a href="#widerruf" style="color:var(--accent)">', D = '<a href="#datenschutz" style="color:var(--accent)">', E = '</a>';
   const I18N = {
     en: {
-      wipTag: "In progress", wip: "This watch face is currently in beta and not yet available in the Connect IQ Store.",
       title: "Unlock “Perpetual Moon”", subtitle: "Full version for your Garmin watch – one-off payment, no subscription",
       price: "€1.99", vatNote: "Final price. No VAT is charged (small business, § 19 German VAT Act).",
       s1h: "Your device ID", copy: "Copy", copied: "Copied ✓",
@@ -423,7 +418,6 @@
       legalNote: "The legal texts are shown in English for your convenience. Only the German version is legally binding."
     },
     de: {
-      wipTag: "In Arbeit", wip: "Dieses Watch Face ist derzeit in der Beta-Phase und noch nicht im Connect IQ Store.",
       title: "„Perpetual Moon“ freischalten", subtitle: "Vollversion für deine Garmin-Uhr – einmalig, ohne Abo",
       price: "1,99 €", vatNote: "Endpreis. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.",
       s1h: "Deine Geräte-ID", copy: "Kopieren", copied: "Kopiert ✓",
@@ -446,7 +440,6 @@
       legalNote: ""
     },
     fr: {
-      wipTag: "En cours", wip: "Ce cadran est actuellement en version bêta et pas encore disponible dans le Connect IQ Store.",
       title: "Débloquer « Perpetual Moon »", subtitle: "Version complète pour votre montre Garmin – paiement unique, sans abonnement",
       price: "1,99 €", vatNote: "Prix final. TVA non applicable (micro-entreprise, § 19 UStG, Allemagne).",
       s1h: "Votre ID d'appareil", copy: "Copier", copied: "Copié ✓",
@@ -469,7 +462,6 @@
       legalNote: "Les textes juridiques sont disponibles en allemand (version faisant foi) et en anglais."
     },
     es: {
-      wipTag: "En desarrollo", wip: "Esta esfera está actualmente en fase beta y aún no está disponible en Connect IQ Store.",
       title: "Desbloquear «Perpetual Moon»", subtitle: "Versión completa para tu reloj Garmin – pago único, sin suscripción",
       price: "1,99 €", vatNote: "Precio final. No se aplica IVA (pequeña empresa, § 19 UStG, Alemania).",
       s1h: "Tu ID de dispositivo", copy: "Copiar", copied: "Copiado ✓",
@@ -492,7 +484,6 @@
       legalNote: "Los textos legales están disponibles en alemán (versión vinculante) y en inglés."
     },
     it: {
-      wipTag: "In lavorazione", wip: "Questo quadrante è attualmente in fase beta e non è ancora disponibile nel Connect IQ Store.",
       title: "Sblocca «Perpetual Moon»", subtitle: "Versione completa per il tuo orologio Garmin – pagamento unico, senza abbonamento",
       price: "1,99 €", vatNote: "Prezzo finale. IVA non applicata (piccola impresa, § 19 UStG, Germania).",
       s1h: "Il tuo ID dispositivo", copy: "Copia", copied: "Copiato ✓",
@@ -515,7 +506,6 @@
       legalNote: "I testi legali sono disponibili in tedesco (versione vincolante) e in inglese."
     },
     nl: {
-      wipTag: "In ontwikkeling", wip: "Deze wijzerplaat is momenteel in bèta en nog niet beschikbaar in de Connect IQ Store.",
       title: "‘Perpetual Moon’ ontgrendelen", subtitle: "Volledige versie voor je Garmin-horloge – eenmalig, geen abonnement",
       price: "€ 1,99", vatNote: "Eindprijs. Er wordt geen btw berekend (kleine ondernemer, § 19 UStG, Duitsland).",
       s1h: "Je apparaat-ID", copy: "Kopiëren", copied: "Gekopieerd ✓",
